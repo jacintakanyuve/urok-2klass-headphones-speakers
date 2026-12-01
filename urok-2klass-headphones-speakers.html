@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Информатика 2 класс: Устройства компьютера — наушники, колонки</title>
+  <style>
+    :root {
+      --bg: #f0f9ff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --success: #059669;
+      --success-light: #d1fae5;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #bae6fd;
+      --radius: 20px;
+      --shadow: 0 6px 24px rgba(2, 132, 199, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 17px;
+      padding-bottom: 60px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 13px;
+      border-radius: 999px;
+    }
+
+    .date-pill {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .timer-box {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid #cbd5e1;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.35s ease;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 10px;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      border: 2px solid #cbd5e1;
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .nav-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-pill.done {
+      border-color: var(--success);
+      color: var(--success);
+      background: var(--success-light);
+    }
+
+    .nav-pill.active.done {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 2px solid #ffffff;
+    }
+
+    .module {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .module.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.56rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+    }
+
+    h2 {
+      font-size: 1.34rem;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      margin: 16px 0 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    ul, ol {
+      margin: 8px 0 14px 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .time-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #b45309;
+      background: var(--accent-light);
+      padding: 4px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .callout {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 14px 14px 0;
+      margin: 14px 0;
+    }
+
+    .callout.warn {
+      background: var(--accent-light);
+      border-left-color: var(--accent);
+    }
+
+    .callout.success {
+      background: var(--success-light);
+      border-left-color: var(--success);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .info-box {
+      background: var(--surface-soft);
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .info-box strong {
+      display: block;
+      font-size: 1.06rem;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .interactive-zone {
+      background: #f8fafc;
+      border: 3px dashed #7dd3fc;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .interactive-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      min-height: 44px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+    }
+
+    .btn-success:hover {
+      background: #047857;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #d97706;
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      min-height: 44px;
+      font-size: 0.92rem;
+      border-radius: 10px;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 2px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 16px;
+      min-height: 46px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1.04rem;
+      margin: 8px 0 14px;
+      font-family: inherit;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* SVG сцены */
+    .svg-box {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-click {
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+
+    .svg-click:hover {
+      filter: brightness(0.92);
+    }
+
+    /* Симулятор пульта звука (Модуль 2) */
+    .sound-lab {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .vol-control-card {
+      background: var(--surface);
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .vol-slider {
+      width: 100%;
+      height: 32px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 8px 0;
+    }
+
+    .vol-meter-bar {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .vol-meter-fill {
+      height: 100%;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    /* Карточки выбора */
+    .sort-item {
+      background: var(--surface);
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .sort-item-text {
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .sort-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .choice-btn {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .choice-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .choice-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .choice-btn.correct {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    /* Тест */
+    .quiz-q {
+      background: var(--surface-soft);
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      min-height: 44px;
+      margin-top: 8px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--primary);
+    }
+
+    .quiz-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: #065f46;
+      font-weight: 800;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #991b1b;
+    }
+
+    .quiz-explain {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      color: #78350f;
+    }
+
+    /* Грамота */
+    .cert-box {
+      border: 4px solid var(--accent);
+      background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
+      border-radius: 22px;
+      padding: 26px;
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .cert-date-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin: 8px 0 6px;
+    }
+
+    .cert-grade {
+      display: inline-block;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--success);
+      background: var(--success-light);
+      border: 2px dashed var(--success);
+      padding: 10px 26px;
+      border-radius: 14px;
+      margin: 12px 0;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 16px; }
+      h1 { font-size: 1.35rem; }
+      h2 { font-size: 1.18rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <span class="badge">Информатика • 2 класс</span>
+        <span class="date-pill">Дата: 01.12.2026</span>
+        <span class="timer-box" id="timerDisplay">Время урока: 00:00 / 45:00</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <nav class="nav-pills" id="navPills">
+        <button class="nav-pill active" onclick="goToStep(0)">Старт</button>
+        <button class="nav-pill" onclick="goToStep(1)">1. Колонки и наушники</button>
+        <button class="nav-pill" onclick="goToStep(2)">2. Пульт звука и слух</button>
+        <button class="nav-pill" onclick="goToStep(3)">3. Игровая практика</button>
+        <button class="nav-pill" onclick="goToStep(4)">4. Итоговый тест</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ШАГ 0: ПРИВЕТСТВИЕ -->
+    <section class="module active" id="step-0">
+      <div class="card">
+        <span class="time-tag">Самостоятельный урок • 45 минут • 1 декабря 2026 г.</span>
+        <h1>Устройства компьютера: наушники и колонки</h1>
+        <p>Привет, юный исследователь! Компьютер умеет не только показывать картинки на мониторе, но и разговаривать, петь песни, озвучивать героев игр и мультфильмов. Чтобы мы могли услышать <strong>звуковую информацию</strong>, компьютеру нужны специальные <strong>устройства вывода звука</strong> — <strong>колонки</strong> и <strong>наушники</strong>!</p>
+        <p>Сегодня ты узнаешь, чем колонки отличаются от наушников, поработаешь за виртуальным пультом звукорежиссёра, выучишь правила заботы о своём слухе и получишь именную грамоту.</p>
+
+        <div class="callout">
+          <strong>План нашего урока (45 минут):</strong><br />
+          1. Изучить устройство колонок и наушников на интерактивной картинке.<br />
+          2. Настроить безопасную громкость на виртуальном пульте звука.<br />
+          3. Сыграть в игру «Колонки, Наушники или Микрофон?» и ответить на 8 вопросов теста.
+        </div>
+
+        <label for="studentNameInput"><strong>Введи свою фамилию, имя и класс:</strong></label>
+        <input type="text" id="studentNameInput" class="input-field" placeholder="Например: Зайцев Артём, 2-А" />
+
+        <div class="nav-footer">
+          <span></span>
+          <button class="btn" onclick="startLesson()">Начать урок →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШАГ 1: КОЛОНКИ И НАУШНИКИ -->
+    <section class="module" id="step-1">
+      <div class="card">
+        <span class="time-tag">Шаг 1 • Рекомендуемое время: 11 минут</span>
+        <h2>1. Колонки и наушники — устройства вывода звука</h2>
+        <p>И <strong>колонки</strong>, и <strong>наушники</strong> относятся к <strong>устройствам вывода звуковой информации</strong>: они получают электрический сигнал от компьютера и превращают его в звуковые волны, которые слышат наши уши.</p>
+
+        <div class="grid-2">
+          <div class="info-box" style="border-left: 5px solid var(--primary);">
+            <strong>🔊 Акустические колонки</strong>
+            Озвучивают всю комнату или класс, чтобы музыку, фильм или объяснение учителя могли слышать <strong>сразу все люди вокруг</strong>. Обычно используют пару колонок (левую и правую), чтобы звук был объёмным.
+          </div>
+          <div class="info-box" style="border-left: 5px solid var(--teal);">
+            <strong>🎧 Наушники</strong>
+            Передают звук <strong>лично одному человеку</strong> прямо в уши. Они позволяют слушать музыку, учить иностранный язык или играть, <strong>не мешая окружающим</strong>.
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>Не перепутай с микрофоном!</strong><br />
+          <strong>Микрофон</strong> — это устройство <em>ввода</em> звука (через него мы записываем свой голос в компьютер). А <strong>наушники с прикреплённым микрофоном</strong> называются <strong>гарнитурой</strong> — она умеет и выводить звук в уши, и вводить голос!
+        </div>
+
+        <div class="interactive-zone">
+          <div class="interactive-title">Задание 1.1: Изучи части колонок и наушников (нажимай на кнопки или рисунок)</div>
+
+          <div class="svg-box">
+            <svg viewBox="0 0 520 205" style="max-width:520px;">
+              <!-- Левая колонка -->
+              <g class="svg-click" onclick="showAudioPart('speakers')">
+                <rect x="28" y="34" width="84" height="148" rx="14" fill="#334155" stroke="#0f172a" stroke-width="3" />
+                <circle cx="70" cy="72" r="16" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5" />
+                <circle cx="70" cy="72" r="6" fill="#38bdf8" />
+                <circle cx="70" cy="128" r="26" fill="#1e293b" stroke="#94a3b8" stroke-width="3" />
+                <circle cx="70" cy="128" r="11" fill="#0284c7" />
+              </g>
+
+              <!-- Правая колонка + регулятор громкости -->
+              <g class="svg-click" onclick="showAudioPart('speakers')">
+                <rect x="128" y="34" width="84" height="148" rx="14" fill="#334155" stroke="#0f172a" stroke-width="3" />
+                <circle cx="170" cy="72" r="16" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5" />
+                <circle cx="170" cy="72" r="6" fill="#38bdf8" />
+                <circle cx="170" cy="122" r="24" fill="#1e293b" stroke="#94a3b8" stroke-width="3" />
+                <circle cx="170" cy="122" r="10" fill="#0284c7" />
+              </g>
+
+              <!-- Регулятор громкости на правой колонке -->
+              <g class="svg-click" onclick="showAudioPart('knob')">
+                <circle cx="170" cy="162" r="11" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+                <line x1="170" y1="162" x2="176" y2="155" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="144" cy="162" r="4" fill="#22c55e" />
+              </g>
+
+              <text x="120" y="198" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Акустические колонки</text>
+
+              <!-- Разделитель -->
+              <line x1="255" y1="22" x2="255" y2="195" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4" />
+
+              <!-- Наушники: дужка (оголовье) -->
+              <g class="svg-click" onclick="showAudioPart('headband')">
+                <path d="M 315 112 C 315 36, 465 36, 465 112" fill="none" stroke="#0f766e" stroke-width="14" stroke-linecap="round" />
+                <path d="M 332 95 C 345 45, 435 45, 448 95" fill="none" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" />
+              </g>
+
+              <!-- Амбушюры (мягкие чашки) -->
+              <g class="svg-click" onclick="showAudioPart('cups')">
+                <rect x="296" y="96" width="28" height="58" rx="12" fill="#0284c7" stroke="#0f172a" stroke-width="2.5" />
+                <rect x="320" y="102" width="12" height="46" rx="6" fill="#94a3b8" />
+                <rect x="456" y="96" width="28" height="58" rx="12" fill="#0284c7" stroke="#0f172a" stroke-width="2.5" />
+                <rect x="448" y="102" width="12" height="46" rx="6" fill="#94a3b8" />
+              </g>
+
+              <!-- Провод / штекер -->
+              <g class="svg-click" onclick="showAudioPart('wire')">
+                <path d="M 310 154 Q 310 182 355 182 L 385 182" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
+                <rect x="385" y="177" width="18" height="10" rx="2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5" />
+              </g>
+
+              <text x="390" y="198" font-size="12" font-weight="bold" text-anchor="middle" fill="#115e59">Наушники</text>
+            </svg>
+          </div>
+
+          <div class="sort-buttons" style="justify-content: center; margin-bottom: 10px;" id="audioPartBtns">
+            <button class="choice-btn selected" onclick="showAudioPart('speakers', this)">1. Динамики колонок</button>
+            <button class="choice-btn" onclick="showAudioPart('knob', this)">2. Регулятор громкости</button>
+            <button class="choice-btn" onclick="showAudioPart('headband', this)">3. Дужка наушников</button>
+            <button class="choice-btn" onclick="showAudioPart('cups', this)">4. Чашки с динамиками</button>
+            <button class="choice-btn" onclick="showAudioPart('wire', this)">5. Провод или Bluetooth</button>
+          </div>
+
+          <div class="info-box" id="audioPartDesc"></div>
+
+          <hr style="margin: 18px 0; border: none; border-top: 2px solid #cbd5e1;" />
+
+          <div class="interactive-title">Задание 1.2: Мини-проверка про колонки и наушники</div>
+          <div id="m1Container"></div>
+          <button class="btn btn-sm" onclick="checkM1()">Проверить ответы</button>
+          <div class="feedback" id="m1Feedback"></div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="goToStep(0)">← Назад</button>
+          <button class="btn" onclick="goToStep(2)">Дальше: Пульт звука и слух →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШАГ 2: ПУЛЬТ ЗВУКА И БЕРЕЖНЫЙ СЛУХ -->
+    <section class="module" id="step-2">
+      <div class="card">
+        <span class="time-tag">Шаг 2 • Рекомендуемое время: 12 минут</span>
+        <h2>2. Громкость звука и правила заботы о своём слухе</h2>
+        <p>Наушники находятся очень близко к барабанным перепонкам ушей. Если включить музыку слишком громко, уши быстро устанут, начнёт болеть голова и может ухудшиться слух!</p>
+
+        <div class="callout warn">
+          <strong>Четыре главных правила дружбы с наушниками и колонками:</strong><br />
+          1. <strong>Безопасная громкость:</strong> устанавливай громкость не выше половины шкалы (зелёная зона — от 30% до 60%).<br />
+          2. <strong>Отдых для ушей:</strong> каждые 20–30 минут снимай наушники и делай перерыв в тишине.<br />
+          3. <strong>Внимание на улице:</strong> никогда не переходи дорогу и не катайся на велосипеде в наушниках — нужно слышать машины и сигналы!<br />
+          4. <strong>Личная гигиена:</strong> маленькие наушники-вкладыши нельзя давать поносить другим ребятам и брать чужие.
+        </div>
+
+        <div class="interactive-zone">
+          <div class="interactive-title">Задание 2.1: Виртуальный пульт звукорежиссёра</div>
+          <p style="font-size: 0.94rem;"><strong>Практическое задание:</strong> Выбери устройство <strong>🎧 Наушники</strong>, установи ползунком <strong>безопасную громкость (от 30% до 60%)</strong> и нажми кнопку <strong>«▶ Проверить звук»</strong>, чтобы увидеть звуковые волны!</p>
+
+          <div class="sound-lab">
+            <div class="vol-control-card">
+              <div style="font-weight: 700; margin-bottom: 6px;">1. Выбери устройство вывода:</div>
+              <div class="sort-buttons" style="margin-bottom: 12px;" id="simDevBtns">
+                <button class="choice-btn selected" onclick="setSimDevice('speakers', this)">🔊 Колонки</button>
+                <button class="choice-btn" onclick="setSimDevice('headphones', this)">🎧 Наушники</button>
+              </div>
+
+              <div style="font-weight: 700; display: flex; justify-content: space-between;">
+                <span>2. Громкость звука:</span>
+                <span id="volPercentLabel" style="color: var(--success);">45% (Безопасно)</span>
+              </div>
+              <input type="range" id="volSlider" class="vol-slider" min="0" max="100" step="5" value="45" oninput="updateSoundSim(false)" />
+              <div class="vol-meter-bar">
+                <div class="vol-meter-fill" id="volMeterFill" style="width: 45%; background: #059669;"></div>
+              </div>
+
+              <div style="margin-top: 12px;">
+                <button class="btn btn-sm btn-success" onclick="updateSoundSim(true)">▶ Проверить звук</button>
+              </div>
+            </div>
+
+            <div class="svg-box" style="margin: 0;" id="soundWaveSvg"></div>
+          </div>
+          <div class="feedback" id="m2Feedback"></div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="goToStep(1)">← Назад</button>
+          <button class="btn" onclick="goToStep(3)">Дальше: Игровая практика →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШАГ 3: ИГРОВАЯ ПРАКТИКА -->
+    <section class="module" id="step-3">
+      <div class="card">
+        <span class="time-tag">Шаг 3 • Рекомендуемое время: 12 минут</span>
+        <h2>3. Игровая практика: Выбери нужное устройство и правила ТБ</h2>
+        <p>Закрепим полученные знания! В первой игре подбери правильное звуковое устройство для каждой задачи, а во второй — проверь, знаешь ли ты правила заботы о слухе.</p>
+
+        <div class="interactive-zone">
+          <div class="interactive-title">Игра 3.1: Что лучше выбрать — Колонки, Наушники, Микрофон или Гарнитуру?</div>
+          <p style="font-size: 0.94rem;">Нажми на правильную кнопку для каждой из 6 ситуаций:</p>
+          <div id="m3aContainer"></div>
+          <button class="btn btn-sm" onclick="checkM3a()">Проверить выбор устройств</button>
+          <div class="feedback" id="m3aFeedback"></div>
+
+          <hr style="margin: 18px 0; border: none; border-top: 2px solid #cbd5e1;" />
+
+          <div class="interactive-title">Игра 3.2: Правильно или Неправильно? (Забота о слухе и технике)</div>
+          <div id="m3bContainer"></div>
+          <button class="btn btn-sm" onclick="checkM3b()">Проверить правила</button>
+          <div class="feedback" id="m3bFeedback"></div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="goToStep(2)">← Назад</button>
+          <button class="btn" onclick="goToStep(4)">Перейти к итоговому тесту →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШАГ 4: ИТОГОВЫЙ ТЕСТ И ГРАМОТА -->
+    <section class="module" id="step-4">
+      <div class="card">
+        <span class="time-tag">Шаг 4 • Рекомендуемое время: 10 минут</span>
+        <h2>4. Итоговый проверочный тест</h2>
+        <p>Ответь на 8 вопросов по теме урока, чтобы получить свою именную грамоту с оценкой!</p>
+
+        <div id="finalQuizContainer"></div>
+
+        <button class="btn btn-success" style="width: 100%; margin-top: 10px; font-size: 1.08rem; padding: 14px;" onclick="finishLesson()">Завершить урок и получить оценку</button>
+
+        <div id="certificateSection" style="display: none;">
+          <div class="cert-box">
+            <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 800;">
+              Грамота за прохождение урока • Информатика 2 класс
+            </div>
+            <div class="cert-date-badge">Дата урока: 1 декабря 2026 г. (01.12.2026)</div>
+            <h2 id="certStudentName" style="margin: 8px 0; color: var(--text);">Ученик 2 класса</h2>
+            <p style="margin-bottom: 4px;">Тема: «Устройства компьютера: наушники, колонки»</p>
+            <div class="cert-grade" id="certGradeText">Оценка: 5 (Отлично!)</div>
+            <p id="certStats" style="font-weight: 700;"></p>
+            <p id="certPracticeSummary" style="font-size: 0.92rem; color: var(--text-muted);"></p>
+            <p id="certCode" style="font-family: monospace; font-size: 0.92rem; color: var(--text-muted); margin-top: 4px;"></p>
+            <div class="callout success" style="text-align: left; margin-top: 12px;">
+              Сделай снимок экрана (скриншот) этой грамоты и отправь учителю!
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="goToStep(3)">← Вернуться к игре</button>
+          <button class="btn btn-secondary btn-sm" onclick="resetAll()">Пройти заново</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // --- СОСТОЯНИЕ УРОКА ---
+    const state = {
+      currentStep: 0,
+      completedSteps: [false, false, false, false, false],
+      secondsElapsed: 0,
+      studentName: "",
+      simDevice: "speakers",
+      m3aDone: false,
+      m3bDone: false
+    };
+
+    // --- ТАЙМЕР ---
+    setInterval(() => {
+      state.secondsElapsed++;
+      const m = String(Math.floor(state.secondsElapsed / 60)).padStart(2, "0");
+      const s = String(state.secondsElapsed % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `Время урока: ${m}:${s} / 45:00`;
+    }, 1000);
+
+    // --- НАВИГАЦИЯ ---
+    function goToStep(idx) {
+      document.querySelectorAll(".module").forEach((el, i) => el.classList.toggle("active", idx === i));
+      document.querySelectorAll(".nav-pill").forEach((pill, i) => {
+        pill.classList.toggle("active", idx === i);
+        pill.classList.toggle("done", state.completedSteps[i]);
+      });
+      state.currentStep = idx;
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function markStepDone(idx) {
+      state.completedSteps[idx] = true;
+      const pills = document.querySelectorAll(".nav-pill");
+      if (pills[idx]) pills[idx].classList.add("done");
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const done = state.completedSteps.filter(Boolean).length;
+      const pct = Math.min(100, Math.round((done / 5) * 100));
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function startLesson() {
+      const val = document.getElementById("studentNameInput").value.trim();
+      state.studentName = val || "Ученик 2 класса";
+      markStepDone(0);
+      goToStep(1);
+    }
+
+    // --- УНИВЕРСАЛЬНЫЙ РЕНДЕР СОРТИРОВЩИКОВ ---
+    const sortStorage = { m1Container: {}, m3aContainer: {}, m3bContainer: {} };
+
+    function buildSortModule(containerId, items, options) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = "";
+      items.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "sort-item";
+        div.innerHTML = `
+          <div class="sort-item-text">${idx + 1}. ${item.text}</div>
+          <div class="sort-buttons" id="${containerId}-btns-${idx}">
+            ${options.map(opt => `
+              <button class="choice-btn" onclick="selectSortOption('${containerId}', ${idx}, '${opt}', this)">${opt}</button>
+            `).join("")}
+          </div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function selectSortOption(containerId, idx, opt, btn) {
+      sortStorage[containerId][idx] = opt;
+      const group = document.getElementById(`${containerId}-btns-${idx}`);
+      group.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected", "correct", "wrong"));
+      btn.classList.add("selected");
+    }
+
+    function evaluateSortModule(containerId, items, feedbackId, onComplete) {
+      let ok = 0;
+      items.forEach((item, idx) => {
+        const group = document.getElementById(`${containerId}-btns-${idx}`);
+        const chosen = sortStorage[containerId][idx];
+        group.querySelectorAll(".choice-btn").forEach(b => {
+          b.classList.remove("selected", "correct", "wrong");
+          if (b.textContent === chosen) {
+            if (chosen === item.answer) {
+              b.classList.add("correct");
+              ok++;
+            } else {
+              b.classList.add("wrong");
+            }
+          }
+        });
+      });
+      const fb = document.getElementById(feedbackId);
+      if (ok === items.length) {
+        fb.style.color = "var(--success)";
+        fb.textContent = `Молодец! Все ${ok} из ${items.length} ответов верны!`;
+        if (onComplete) onComplete();
+      } else {
+        fb.style.color = "#b45309";
+        fb.textContent = `Правильно: ${ok} из ${items.length}. Поправь красные кнопки и проверь снова!`;
+      }
+    }
+
+    // --- МОДУЛЬ 1: ЧАСТИ КОЛОНОК И НАУШНИКОВ ---
+    const audioPartsInfo = {
+      speakers: "<strong>1. Динамики акустических колонок</strong>Внутри корпуса спрятаны динамики. Когда они вибрируют, по комнате разлетаются звуковые волны, и музыку слышат все присутствующие.",
+      knob: "<strong>2. Регулятор громкости и кнопка питания</strong>Поворотная ручка делает звук тише или громче, а зелёный огонёк показывает, что колонки включены.",
+      headband: "<strong>3. Дужка (оголовье) наушников</strong>Упругая дуга удобно удерживает большие накладные наушники на голове.",
+      cups: "<strong>4. Чашки с динамиками и мягкими накладками</strong>Мягкие подушечки (амбушюры) плотно прилегают к ушам, чтобы звук шёл только тебе и не мешал окружающим.",
+      wire: "<strong>5. Провод со штекером или беспроводная связь (Bluetooth)</strong>По проводу или по радиоволнам Bluetooth звуковой сигнал передаётся от компьютера или смартфона к наушникам."
+    };
+
+    function showAudioPart(key, btn) {
+      const btns = document.getElementById("audioPartBtns").querySelectorAll(".choice-btn");
+      btns.forEach(b => b.classList.remove("selected"));
+      if (btn) {
+        btn.classList.add("selected");
+      } else {
+        const idx = ["speakers", "knob", "headband", "cups", "wire"].indexOf(key);
+        if (idx >= 0 && btns[idx]) btns[idx].classList.add("selected");
+      }
+      document.getElementById("audioPartDesc").innerHTML = audioPartsInfo[key];
+    }
+    showAudioPart("speakers");
+
+    const m1Data = [
+      { text: "К какой группе устройств компьютера относятся колонки и наушники?", answer: "Устройства вывода звука" },
+      { text: "Какое устройство позволяет слушать музыку одному человеку, не мешая другим в комнате?", answer: "Наушники" },
+      { text: "Какое устройство нужно включить, чтобы весёлую песню слышали сразу все ребята в классе?", answer: "Колонки" },
+      { text: "Как называются наушники, к которым прикреплён микрофон для разговора?", answer: "Гарнитура" }
+    ];
+    buildSortModule("m1Container", m1Data, [
+      "Устройства вывода звука",
+      "Колонки",
+      "Наушники",
+      "Гарнитура"
+    ]);
+    function checkM1() {
+      evaluateSortModule("m1Container", m1Data, "m1Feedback", () => markStepDone(1));
+    }
+
+    // --- МОДУЛЬ 2: ВИРТУАЛЬНЫЙ ПУЛЬТ ЗВУКА ---
+    function setSimDevice(dev, btn) {
+      state.simDevice = dev;
+      document.getElementById("simDevBtns").querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      updateSoundSim(false);
+    }
+
+    function playGentleChime(volPercent) {
+      if (volPercent <= 0) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99]; // До, Ми, Соль
+        const gainLevel = Math.min(0.14, (volPercent / 100) * 0.14);
+
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(gainLevel, ctx.currentTime + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.12);
+          osc.stop(ctx.currentTime + i * 0.12 + 0.3);
+        });
+      } catch (e) {
+        // Если браузер блокирует звук без разрешения, визуальная индикация всё равно сработает
+      }
+    }
+
+    function updateSoundSim(playSound) {
+      const vol = Number(document.getElementById("volSlider").value);
+      const label = document.getElementById("volPercentLabel");
+      const fill = document.getElementById("volMeterFill");
+      const fb = document.getElementById("m2Feedback");
+
+      fill.style.width = `${vol}%`;
+
+      let zoneColor = "#059669";
+      let zoneText = `${vol}% (Безопасно)`;
+      if (vol === 0) {
+        zoneColor = "#64748b";
+        zoneText = "0% (Звук выключен)";
+      } else if (vol > 65) {
+        zoneColor = "#dc2626";
+        zoneText = `${vol}% (Слишком громко!)`;
+      }
+
+      label.style.color = zoneColor;
+      label.textContent = zoneText;
+      fill.style.background = zoneColor;
+
+      const wavesCount = vol === 0 ? 0 : (vol <= 35 ? 1 : (vol <= 65 ? 2 : 3));
+      let wavesSvg = "";
+      for (let w = 1; w <= wavesCount; w++) {
+        const r = 24 + w * 18;
+        wavesSvg += `<path d="M ${185 + r * 0.5} ${95 - r * 0.7} A ${r} ${r} 0 0 1 ${185 + r * 0.5} ${95 + r * 0.7}" fill="none" stroke="${zoneColor}" stroke-width="3.5" stroke-linecap="round" />`;
+      }
+
+      const devSvg = state.simDevice === "speakers"
+        ? `
+          <rect x="75" y="42" width="76" height="114" rx="12" fill="#334155" stroke="#0f172a" stroke-width="2.5" />
+          <circle cx="113" cy="74" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+          <circle cx="113" cy="120" r="22" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5" />
+          <circle cx="113" cy="120" r="9" fill="#0284c7" />
+        `
+        : `
+          <path d="M 75 115 C 75 55, 165 55, 165 115" fill="none" stroke="#0f766e" stroke-width="11" stroke-linecap="round" />
+          <rect x="62" y="102" width="22" height="44" rx="9" fill="#0284c7" stroke="#0f172a" stroke-width="2" />
+          <rect x="156" y="102" width="22" height="44" rx="9" fill="#0284c7" stroke="#0f172a" stroke-width="2" />
+        `;
+
+      document.getElementById("soundWaveSvg").innerHTML = `
+        <svg viewBox="0 0 300 185" style="max-width:300px;">
+          ${devSvg}
+          ${wavesSvg}
+          <text x="150" y="175" font-size="12" font-weight="bold" text-anchor="middle" fill="${zoneColor}">
+            ${state.simDevice === "speakers" ? "Колонки" : "Наушники"}: ${zoneText}
+          </text>
+        </svg>
+      `;
+
+      if (playSound) {
+        playGentleChime(vol);
+        if (state.simDevice === "headphones" && vol >= 30 && vol <= 60) {
+          fb.style.color = "var(--success)";
+          fb.textContent = `Ура! Задание выполнено: выбраны наушники и настроена безопасная громкость ${vol}%!`;
+          markStepDone(2);
+        } else if (state.simDevice !== "headphones") {
+          fb.style.color = "#b45309";
+          fb.textContent = "Звук проверен! Теперь переключи устройство на «🎧 Наушники» и выбери безопасную громкость (30%–60%).";
+        } else if (vol > 60) {
+          fb.style.color = "var(--danger)";
+          fb.textContent = "Слишком громко для наушников! Убавь громкость до 30%–60%, чтобы сберечь слух.";
+        } else {
+          fb.style.color = "#b45309";
+          fb.textContent = "Слишком тихо (меньше 30%). Подними громкость в зелёную зону (30%–60%) и нажми «Проверить звук».";
+        }
+      }
+    }
+    updateSoundSim(false);
+
+    // --- МОДУЛЬ 3: ИГРОВАЯ ПРАКТИКА ---
+    const m3aData = [
+      { text: "Посмотреть весёлый мультфильм всей семьёй в гостиной", answer: "🔊 Колонки" },
+      { text: "Послушать аудиосказку перед сном, когда в комнате спит младший брат", answer: "🎧 Наушники" },
+      { text: "Записать свой голос для поздравления бабушке", answer: "🎤 Микрофон" },
+      { text: "Включить музыку для утренней зарядки всему классу", answer: "🔊 Колонки" },
+      { text: "Выполнять звуковое задание в компьютерном классе, не мешая соседям", answer: "🎧 Наушники" },
+      { text: "Общаться с другом по видеосвязи: и слышать его, и говорить самому", answer: "🎧+🎤 Гарнитура" }
+    ];
+    buildSortModule("m3aContainer", m3aData, [
+      "🔊 Колонки",
+      "🎧 Наушники",
+      "🎤 Микрофон",
+      "🎧+🎤 Гарнитура"
+    ]);
+    function checkM3a() {
+      evaluateSortModule("m3aContainer", m3aData, "m3aFeedback", () => {
+        state.m3aDone = true;
+        if (state.m3aDone && state.m3bDone) markStepDone(3);
+      });
+    }
+
+    const m3bData = [
+      { text: "Слушать музыку в наушниках на средней громкости и делать перерыв каждые 20 минут", answer: "Правильно 👍" },
+      { text: "Переходить дорогу по пешеходному переходу в наушниках с громкой музыкой", answer: "Неправильно 👎" },
+      { text: "Перед тем как надеть наушники, проверить, не выкручена ли громкость на максимум", answer: "Правильно 👍" },
+      { text: "Давать свои маленькие наушники-вкладыши поносить всем друзьям на перемене", answer: "Неправильно 👎" }
+    ];
+    buildSortModule("m3bContainer", m3bData, ["Правильно 👍", "Неправильно 👎"]);
+    function checkM3b() {
+      evaluateSortModule("m3bContainer", m3bData, "m3bFeedback", () => {
+        state.m3bDone = true;
+        if (state.m3aDone && state.m3bDone) markStepDone(3);
+      });
+    }
+
+    // --- МОДУЛЬ 4: ИТОГОВЫЙ ТЕСТ ---
+    const quizData = [
+      {
+        q: "1. К какой группе устройств компьютера относятся наушники и колонки?",
+        options: [
+          "Устройства ввода информации",
+          "Устройства вывода звуковой информации",
+          "Устройства для печати на бумаге"
+        ],
+        correct: 1,
+        explain: "Через колонки и наушники компьютер выводит звуковую информацию человеку."
+      },
+      {
+        q: "2. Чем наушники отличаются от акустических колонок?",
+        options: [
+          "Наушники передают звук лично одному человеку, а колонки озвучивают всю комнату",
+          "Наушники показывают картинки, а колонки печатают текст",
+          "Наушники умеют записывать голос без микрофона"
+        ],
+        correct: 0,
+        explain: "Наушники позволяют слушать звук индивидуально, не мешая окружающим."
+      },
+      {
+        q: "3. Какое устройство нужно подключить, чтобы весёлую песню на празднике слышали сразу все гости?",
+        options: ["Колонки", "Наушники-вкладыши", "Компьютерную мышь"],
+        correct: 0,
+        explain: "Для прослушивания звука группой людей используют акустические колонки."
+      },
+      {
+        q: "4. Как называется устройство, которое объединяет в себе наушники и микрофон?",
+        options: ["Клавиатура", "Гарнитура", "Принтер"],
+        correct: 1,
+        explain: "Гарнитура состоит из наушников (вывод звука) и микрофона (ввод речи)."
+      },
+      {
+        q: "5. Какой уровень громкости в наушниках считается безопасным для детских ушей?",
+        options: [
+          "Самый максимальный (100%)",
+          "Умеренный — не выше половины шкалы (около 30%–60%)",
+          "Любой, чем громче, тем полезнее"
+        ],
+        correct: 1,
+        explain: "Слишком громкий звук в наушниках перегружает слух — безопаснее всего слушать на средней громкости."
+      },
+      {
+        q: "6. Почему категорически нельзя переходить дорогу в наушниках?",
+        options: [
+          "Потому что наушники могут разрядиться",
+          "Потому что в наушниках не слышно приближающихся машин и звуковых сигналов",
+          "Потому что на улице нельзя слушать сказки"
+        ],
+        correct: 1,
+        explain: "На улице и у дороги нужно обязательно слышать всё, что происходит вокруг, для своей безопасности."
+      },
+      {
+        q: "7. Что нужно делать каждые 20–30 минут при работе в наушниках?",
+        options: [
+          "Прибавлять громкость ещё сильнее",
+          "Снимать наушники и давать ушам отдохнуть в тишине",
+          "Стучать по наушникам карандашом"
+        ],
+        correct: 1,
+        explain: "Перерывы каждые 20–30 минут помогают сохранить острый слух и избежать усталости."
+      },
+      {
+        q: "8. Какое устройство НЕ относится к устройствам вывода звука?",
+        options: ["Колонки", "Наушники", "Микрофон"],
+        correct: 2,
+        explain: "Микрофон служит для ввода звука в компьютер, а не для его вывода."
+      }
+    ];
+    const quizAnswers = {};
+
+    function renderQuiz() {
+      const box = document.getElementById("finalQuizContainer");
+      box.innerHTML = "";
+      quizData.forEach((item, qIdx) => {
+        const div = document.createElement("div");
+        div.className = "quiz-q";
+        div.innerHTML = `
+          <div><strong>${item.q}</strong></div>
+          <div id="quiz-opts-${qIdx}">
+            ${item.options.map((opt, oIdx) => `
+              <button class="quiz-opt" onclick="selectQuiz(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join("")}
+          </div>
+          <div class="quiz-explain" id="quiz-exp-${qIdx}"><strong>Пояснение:</strong> ${item.explain}</div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function selectQuiz(qIdx, oIdx, btn) {
+      quizAnswers[qIdx] = oIdx;
+      const box = document.getElementById(`quiz-opts-${qIdx}`);
+      box.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("selected", "correct", "wrong"));
+      btn.classList.add("selected");
+    }
+
+    function finishLesson() {
+      if (Object.keys(quizAnswers).length < quizData.length) {
+        alert("Пожалуйста, ответь на все 8 вопросов теста!");
+        return;
+      }
+
+      let score = 0;
+      quizData.forEach((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const box = document.getElementById(`quiz-opts-${qIdx}`);
+        const exp = document.getElementById(`quiz-exp-${qIdx}`);
+        box.querySelectorAll(".quiz-opt").forEach((b, oIdx) => {
+          b.classList.remove("selected", "correct", "wrong");
+          if (oIdx === item.correct) b.classList.add("correct");
+          else if (oIdx === chosen && chosen !== item.correct) b.classList.add("wrong");
+        });
+        if (chosen === item.correct) {
+          score++;
+          exp.style.display = "none";
+        } else {
+          exp.style.display = "block";
+        }
+      });
+
+      const pct = Math.round((score / quizData.length) * 100);
+      let grade = 2;
+      let label = "Попробуй ещё раз!";
+      if (score >= 7) { grade = 5; label = "Отлично!"; }
+      else if (score >= 5) { grade = 4; label = "Хорошо!"; }
+      else if (score >= 4) { grade = 3; label = "Удовлетворительно"; }
+
+      markStepDone(4);
+      const mins = Math.max(1, Math.round(state.secondsElapsed / 60));
+      const practiceDone = [state.completedSteps[1], state.completedSteps[2], state.completedSteps[3]].filter(Boolean).length;
+      const code = `INF2-AUDIO-011226-${score}${grade}`;
+
+      document.getElementById("certStudentName").textContent = state.studentName || "Ученик 2 класса";
+      document.getElementById("certGradeText").textContent = `Оценка: ${grade} (${label})`;
+      document.getElementById("certStats").textContent = `Тест: ${score} из ${quizData.length} (${pct}%) • Время урока: ~${mins} мин.`;
+      document.getElementById("certPracticeSummary").textContent = `Выполнено практических модулей: ${practiceDone} из 3`;
+      document.getElementById("certCode").textContent = `Код проверки: ${code}`;
+      document.getElementById("certificateSection").style.display = "block";
+      document.getElementById("certificateSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAll() {
+      if (confirm("Начать урок заново и сбросить все ответы?")) {
+        location.reload();
+      }
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
